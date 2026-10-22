@@ -1,0 +1,18 @@
+// HTML: class="card card--featured"
+//   card__title, card__price
+
+.card {
+    padding: 24px;
+
+    &__title {
+        font-size: 20px;
+    }
+
+    &__price {
+        color: $color-primary;
+    }
+
+    &--featured {
+        border-color: $color-primary;
+    }
+}
