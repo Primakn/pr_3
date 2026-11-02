@@ -1,0 +1,15 @@
+@use 'variables' as *;
+
+// Планшет от 768px
+@mixin tablet {
+    @media (min-width: $tablet-width) {
+        @content;
+    }
+}
+
+// Десктоп от 1440px
+@mixin desktop {
+    @media (min-width: $desktop-width) {
+        @content;
+    }
+}

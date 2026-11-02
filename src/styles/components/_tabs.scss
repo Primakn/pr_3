@@ -1,0 +1,69 @@
+@use '../variables' as *;
+
+.tabs {
+    margin-bottom: 24px;
+
+    &__list {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto; // Включаем горизонтальный скролл
+        padding: 0 20px; // Отступы по краям
+        margin: 0;
+        list-style: none;
+        
+        // Скрываем полосу прокрутки для красоты (опционально)
+        scrollbar-width: none; // Firefox
+        &::-webkit-scrollbar {
+        display: none; // Chrome/Safari
+        }
+    }
+
+    &__button {
+        white-space: nowrap; // Текст не переносится
+        padding: 8px 16px;
+        border: 2px solid transparent;
+        background: transparent;
+        border-radius: 6px;
+        font-family: $font-main;
+        font-size: 16px;
+        color: $color-text-secondary;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        // Активная кнопка (с рамкой)
+        &--active, &:hover {
+        border-color: #B8FFEC; // Светло-бирюзовая рамка
+        background-color: $color-bg;
+        color: $color-text-main;
+        }
+    }
+}
+
+
+
+@media (min-width: 768px) {
+    .tabs {
+        &__list {
+        overflow-x: auto; // Убираем скролл
+        padding: 0 24px; // Отступы по бокам
+        
+        }
+    }
+}
+
+
+
+@media (min-width: 1120px) {
+    .tabs {
+        &__list {
+        overflow-x: visible; // Убираем скролл
+        flex-wrap: wrap; // Если не влезет, перенесется на новую строку
+        padding: 0 32px; // Отступы по краям экрана
+        }
+        
+        &__button {
+        font-size: 16px;
+        padding: 10px 20px;
+        }
+    }
+}

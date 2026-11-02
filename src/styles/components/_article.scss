@@ -1,0 +1,88 @@
+@use '../variables' as *;
+
+.article {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column; // На мобилке текст сверху, картинка снизу
+    gap: 20px;
+
+    &__text {
+        font-family: $font-main;
+        font-size: 14px;
+        line-height: 1.5;
+        color: $color-text-main;
+        margin: 0 0 16px 0;
+    }
+
+    &__read-more {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: transparent;
+        border: none;
+        font-family: $font-main;
+        font-weight: 500;
+        font-size: 16px;
+        color: $color-text-main;
+        cursor: pointer;
+        padding: 0;
+        
+        img {
+        width: 24px;
+        height: 24px;
+        }
+    }
+
+    &__image-wrapper {
+        width: 100%;
+    }
+
+    &__image {
+        width: 100%;
+        height: auto;
+        border-radius: 6px;
+        display: block;
+        object-fit: cover;
+    }
+}
+
+
+
+
+@media (min-width: 768px) {
+    .article {
+        flex-direction: row; // Ставим в ряд
+        align-items: flex-start;
+        gap: 40px; // Расстояние между текстом и картинкой
+        padding: 0 24px;
+
+        &__text-wrapper {
+        flex: 1; // Текст занимает оставшееся место
+        max-width: 50%; // Или ограничиваем половиной
+        }
+
+        &__image-wrapper {
+        flex: 1;
+        max-width: 50%;
+        }
+
+        &__text {
+        margin-bottom: 24px;
+        }
+    }
+}
+
+
+
+
+@media (min-width: 1120px) {
+    .article {
+        padding: 0 32px;
+        gap: 60px; // Увеличиваем расстояние между текстом и картинкой
+
+        &__text {
+        font-size: 16px; // Чуть крупнее текст
+        line-height: 1.6;
+        }
+    }
+}

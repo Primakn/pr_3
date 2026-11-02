@@ -1,7 +1,65 @@
-@import '../../node_modules/normalize.css/normalize.css';
+@use './variables' as *;
+@use './base';
+@use './components/header';
+@use './components/page-title';
+@use './components/tabs';
+@use './components/article';
 
-@import './components/card';
-@import './components/slider';
-@import './variables.scss';
-@import './mixins.scss';
-@import './base.scss';
+body {
+    background-color: $color-bg;
+    margin: 0;
+    padding: 0;
+    font-family: $font-main;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* --- БАЗОВЫЕ СТИЛИ (МОБИЛКА И ПЛАНШЕТ) --- */
+/* Скрываем текстовые кнопки, пока не дойдем до десктопа */
+.header__text-btn {
+    display: none;
+}
+
+.main__actions {
+    display: none;
+}
+
+/* --- ДЕСКТОПНАЯ ВЕРСИЯ (1120px+) --- */
+@media (min-width: 1120px) {
+    .main__top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 32px 0 32px;
+        margin-bottom: 20px;
+    }
+
+    .main__actions {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .header__text-btn {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: none;
+        border: none;
+        font-family: inherit;
+        font-size: 18px;
+        font-weight: 500;
+        color: #1B1C21;
+        cursor: pointer;
+        white-space: nowrap;
+
+        img {
+            width: 50px;
+            height: 50px;
+        }
+    }
+}
