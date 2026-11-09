@@ -16,22 +16,14 @@ new Swiper('.swiper', {
 
 
 
-
-// Импорт главного файла стилей
 import '../styles/main.scss';
 
 console.log('Проект успешно инициализирован. Mobile-first!');
 
 
-
-
-
-// src/js/main.js
-
-// 1. Сначала подключаем normalize (он должен быть до ваших стилей)
 import 'normalize.css/normalize.css';
 
-// 2. Затем подключаем ваш главный SCSS
+
 import '../styles/main.scss';
 
 console.log('Проект запущен!');

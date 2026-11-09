@@ -5,7 +5,7 @@
     font-size: 28px;
     font-weight: bold;
     color: $color-text-main;
-    padding: 24px 20px 24px 36px; // Отступ слева больше для полоски
+    padding: 24px 20px 24px 36px; 
     margin: 0;
     position: relative;
 
@@ -16,8 +16,8 @@
         top: 50%;
         transform: translateY(-50%);
         width: 4px;
-        height: 40px; // Высота полоски
-        background-color: #41F6D7; // Цвет полоски (бирюзовый)
+        height: 40px;
+        background-color: #41F6D7; 
         border-radius: 0 4px 4px 0;
     }
 }
@@ -27,11 +27,11 @@
 
 @media (min-width: 768px) {
     .page-title {
-        padding: 32px 24px 32px 40px; // Больше отступы
-        font-size: 32px; // Чуть крупнее шрифт
+        padding: 32px 24px 32px 40px; 
+        font-size: 32px; 
         
         &::before {
-        height: 48px; // Увеличиваем зеленую полоску
+        height: 48px;
         }
     }
 }

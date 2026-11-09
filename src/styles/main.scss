@@ -18,8 +18,7 @@ body {
     overflow-x: hidden;
 }
 
-/* --- БАЗОВЫЕ СТИЛИ (МОБИЛКА И ПЛАНШЕТ) --- */
-/* Скрываем текстовые кнопки, пока не дойдем до десктопа */
+
 .header__text-btn {
     display: none;
 }
@@ -28,7 +27,7 @@ body {
     display: none;
 }
 
-/* --- ДЕСКТОПНАЯ ВЕРСИЯ (1120px+) --- */
+
 @media (min-width: 1120px) {
     .main__top-bar {
         display: flex;

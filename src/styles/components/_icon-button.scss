@@ -1,22 +1,20 @@
 @use '../variables' as *;
 
-
 .icon-button {
-    background: transparent;
-    border: none;
-    border-radius: 50%;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  padding: 0;
+
+  img {
     width: 40px;
     height: 40px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    padding: 0;
-    
-    img {
-        width: 50px;
-        height: 50px;
-        object-fit: contain;
-    }
-
+    object-fit: contain;
+  }
 }

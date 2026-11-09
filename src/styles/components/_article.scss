@@ -3,7 +3,7 @@
 .article {
     padding: 0 20px;
     display: flex;
-    flex-direction: column; // На мобилке текст сверху, картинка снизу
+    flex-direction: column; 
     gap: 20px;
 
     &__text {
@@ -51,14 +51,14 @@
 
 @media (min-width: 768px) {
     .article {
-        flex-direction: row; // Ставим в ряд
+        flex-direction: row; 
         align-items: flex-start;
-        gap: 40px; // Расстояние между текстом и картинкой
+        gap: 40px; 
         padding: 0 24px;
 
         &__text-wrapper {
-        flex: 1; // Текст занимает оставшееся место
-        max-width: 50%; // Или ограничиваем половиной
+        flex: 1;
+        max-width: 50%; 
         }
 
         &__image-wrapper {
@@ -78,10 +78,10 @@
 @media (min-width: 1120px) {
     .article {
         padding: 0 32px;
-        gap: 60px; // Увеличиваем расстояние между текстом и картинкой
+        gap: 60px;
 
         &__text {
-        font-size: 16px; // Чуть крупнее текст
+        font-size: 16px; 
         line-height: 1.6;
         }
     }
