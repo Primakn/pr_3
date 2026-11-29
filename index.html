@@ -7,11 +7,54 @@
     <link rel="stylesheet" href="./src/styles/main.scss">
 </head>
 <body>
+
+    <aside class="side-menu" id="side-menu">
+        <div class="side-menu__header">
+            <button class="icon-button side-menu__close" id="close-menu-btn" aria-label="Закрыть меню">
+                <img src="./src/assets/img/close.svg" alt="Закрыть">
+            </button>
+            <a href="#" class="side-menu__logo">
+                <img src="./src/assets/img/Group.svg" alt="CPS" class="header__logo-img">
+            </a>
+            <button class="icon-button side-menu__search" aria-label="Поиск">
+                <img src="./src/assets/img/search.svg" alt="Поиск">
+            </button>
+        </div>
+
+        <nav class="side-menu__nav">
+            <ul class="side-menu__list">
+                <li class="side-menu__item side-menu__item--active"><a href="#">Ремонт техники</a></li>
+                <li class="side-menu__item"><a href="#">Услуги и сервисы</a></li>
+                <li class="side-menu__item"><a href="#">Корпоративным клиентам</a></li>
+                <li class="side-menu__item"><a href="#">Продавцам техники</a></li>
+                <li class="side-menu__item"><a href="#">Партнерам</a></li>
+                <li class="side-menu__item"><a href="#">Производителям</a></li>
+                <li class="side-menu__item"><a href="#">Наши сервисные центры</a></li>
+                <li class="side-menu__item"><a href="#">Контакты</a></li>
+            </ul>
+        </nav>
+
+        <div class="side-menu__footer">
+            <div class="side-menu__contacts">
+                <button class="icon-button"><img src="./src/assets/img/call.svg" alt="Звонок"></button>
+                <button class="icon-button"><img src="./src/assets/img/chat.svg" alt="Чат"></button>
+                <button class="icon-button"><img src="./src/assets/img/profile.svg" alt="Профиль"></button>
+            </div>
+            <a href="mailto:mail@cps.com" class="side-menu__email">mail@cps.com</a>
+            <a href="tel:88008908900" class="side-menu__phone">8 800 890 8900</a>
+        </div>
+
+        <div class="side-menu__langs">
+            <button class="side-menu__lang side-menu__lang--active">RU</button>
+            <button class="side-menu__lang">EN</button>
+            <button class="side-menu__lang">CH</button>
+        </div>
+    </aside>
+
     <div class="container">
-        
         <header class="header">
             <div class="header__left">
-                <button class="icon-button header__burger" aria-label="Меню">
+                <button class="icon-button header__burger" id="burger-btn" aria-label="Меню">
                     <img src="./src/assets/img/burger.svg" alt="Меню">
                 </button>
                 <a href="#" class="header__logo">
@@ -42,8 +85,6 @@
         </header>
 
         <main class="main">
-            
-            
             <div class="main__top-bar">
                 <h1 class="page-title">Услуги и сервисы</h1>
                 
@@ -72,9 +113,21 @@
 
             <article class="article">
                 <div class="article__text-wrapper">
+                    <!-- 1. Первый абзац (виден всегда) -->
                     <p class="article__text">
                         Мы являемся авторизованным сервисным центром по ремонту техники Dell. Только у нас вы можете отремонтировать свой ноутбук Dell с официальной гарантией производителя.
                     </p>
+
+                    <!-- 2. Второй абзац (виден на планшетной, скрыт на мобилке) -->
+                    <p class="article__text2">
+                        Мы успешно работаем с 1992 года и заслужили репутацию надежного партнера
+                    </p>
+
+                    <!-- 3. Третий абзац (скрыт на мобилке/планшете, показан на десктопе) -->
+                    <p class="article__text3">
+                        что подтверждает большое количество постоянных клиентов. Мы гордимся тем, что к нам обращаются по рекомендациям и, в свою очередь, советуют нас родным и близким.
+                    </p>
+                    
                     <button class="article__read-more">
                         <img src="./src/assets/img/expand.svg" alt="Читать далее" class="article__icon">
                         <span>Читать далее</span>
@@ -85,8 +138,9 @@
                     <img src="./src/assets/img/Picture Copy.jpg" alt="Офис CPS" class="article__image">
                 </div>
             </article>
-
         </main>
     </div>
+    
+    <script type="module" src="./src/js/main.js"></script>
 </body>
 </html>

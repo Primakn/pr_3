@@ -6,12 +6,21 @@
     flex-direction: column; 
     gap: 20px;
 
-    &__text {
+    
+    &__text,
+    &__text2,
+    &__text3 {
         font-family: $font-main;
         font-size: 14px;
         line-height: 1.5;
         color: $color-text-main;
         margin: 0 0 16px 0;
+    }
+
+    
+    &__text2,
+    &__text3 {
+        display: none; 
     }
 
     &__read-more {
@@ -28,8 +37,8 @@
         padding: 0;
         
         img {
-        width: 24px;
-        height: 24px;
+            width: 24px;
+            height: 24px;
         }
     }
 
@@ -47,8 +56,6 @@
 }
 
 
-
-
 @media (min-width: 768px) {
     .article {
         flex-direction: row; 
@@ -57,22 +64,25 @@
         padding: 0 24px;
 
         &__text-wrapper {
-        flex: 1;
-        max-width: 50%; 
+            flex: 6;
+            max-width: 60%;
         }
 
         &__image-wrapper {
-        flex: 1;
-        max-width: 50%;
+            flex: 4;
+            max-width: 40%;
+        }
+
+        
+        &__text2 {
+            display: block;
         }
 
         &__text {
-        margin-bottom: 24px;
+            margin-bottom: 24px;
         }
     }
 }
-
-
 
 
 @media (min-width: 1120px) {
@@ -80,9 +90,34 @@
         padding: 0 32px;
         gap: 60px;
 
-        &__text {
-        font-size: 16px; 
-        line-height: 1.6;
+        &__text-wrapper {
+            flex: 6;        
+            max-width: 60%;  
+        }
+
+        &__image-wrapper {
+            flex: 4;         
+            max-width: 40%;  
+            display: flex;
+            justify-content: flex-end; 
+            align-items: flex-start;   
+        }
+
+        &__image {
+            width: 100%;       
+            max-width: 500px;  
+            height: auto;      
+        }
+
+        &__text,
+        &__text2,
+        &__text3 {
+            font-size: 16px; 
+            line-height: 1.6;
+        }
+
+        &__text3 {
+            display: block;
         }
     }
 }
