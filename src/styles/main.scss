@@ -5,8 +5,15 @@
 @use './components/tabs';
 @use './components/article';
 @use './components/side-menu';
+@use './components/slider'; 
+@use './components/card';
+@use './components/price';
+@use './components/footer-title';
+@use './components/modal';
 
-body {
+
+
+.body {
     background-color: $color-bg;
     margin: 0;
     padding: 0;
@@ -16,7 +23,9 @@ body {
 
 .container {
     max-width: 100%;
-    overflow-x: hidden;
+    @media (max-width: 1023px) {
+        overflow-x: hidden;
+    }
 }
 
 
@@ -61,5 +70,36 @@ body {
             width: 40px;
             height: 40px;
         }
+    }
+}
+
+
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(4px); /* Блюр */
+    -webkit-backdrop-filter: blur(4px);
+    
+    z-index: 999; /* Меньше, чем у меню (1000), но больше, чем у контента */
+    
+    /* Скрываем по умолчанию */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+
+    /* Класс для показа */
+    &--active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* На десктопе меню всегда открыто, блюр не нужен */
+    @media (min-width: 1024px) {
+        display: none;
     }
 }

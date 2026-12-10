@@ -6,7 +6,6 @@
     flex-direction: column; 
     gap: 20px;
 
-    
     &__text,
     &__text2,
     &__text3 {
@@ -17,10 +16,18 @@
         margin: 0 0 16px 0;
     }
 
-    
+    /* Скрываем 2 и 3 абзацы на мобилке по умолчанию */
     &__text2,
     &__text3 {
         display: none; 
+    }
+
+    /* Показываем 2 и 3 абзацы, когда добавлен класс --expanded */
+    &--expanded {
+        .article__text2,
+        .article__text3 {
+            display: block;
+        }
     }
 
     &__read-more {
@@ -39,6 +46,11 @@
         img {
             width: 24px;
             height: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        &--expanded img {
+            transform: rotate(180deg);
         }
     }
 
@@ -73,13 +85,28 @@
             max-width: 40%;
         }
 
-        
+        /* На планшете 2-й абзац виден всегда */
         &__text2 {
             display: block;
         }
 
         &__text {
             margin-bottom: 24px;
+        }
+
+        /* Кнопка "Читать далее" ВИДНА */
+        &__read-more {
+            display: flex;
+        }
+
+        /* Логика для планшета: при клике показываем 3-й абзац */
+        &--expanded {
+            .article__text2 {
+                display: block; 
+            }
+            .article__text3 {
+                display: block; 
+            }
         }
     }
 }
@@ -116,8 +143,10 @@
             line-height: 1.6;
         }
 
-        &__text3 {
-            display: block;
-        }
+        /* 👇 НА ДЕСКТОПЕ ТЕКСТ 3 НЕ ПОКАЗЫВАЕМ ПРИНУДИТЕЛЬНО 👇 */
+        /* (он откроется по клику на кнопку) */
+
+        /* 👇 КНОПКУ НА ДЕСКТОПЕ НЕ СКРЫВАЕМ 👇 */
+        /* (она должна быть видна, как на скриншоте) */
     }
 }

@@ -1,0 +1,75 @@
+@use '../variables' as *;
+
+.footer {
+    background-color: #f8f8f8;
+    padding: 32px 16px;
+    margin-top: 40px;
+    width: 100%;
+    box-sizing: border-box;
+
+    @media (min-width: 1024px) {
+        padding-left: 336px;
+        padding-right: 32px;
+    }
+}
+
+.footer__inner {
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+
+    /* 👇 Планшет и десктоп: выстраиваем в ряд 👇 */
+    @media (min-width: 600px) {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        text-align: left;
+        gap: 24px;
+    }
+}
+
+/* Левая часть (копирайт + разработчик) */
+.footer__top {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Центральная часть (ссылка) */
+.footer__middle {
+    display: flex;
+    align-items: flex-start;
+}
+
+/* Правая часть (дисклеймер) */
+.footer__bottom {
+    display: flex;
+    align-items: flex-start;
+    max-width: 300px; /* Ограничиваем ширину текста, чтобы он переносился */
+}
+
+/* Общие стили для текста */
+.footer__copyright,
+.footer__dev,
+.footer__link,
+.footer__disclaimer {
+    font-family: $font-main;
+    font-size: 14px;
+    color: #7E7E82;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.footer__link {
+    text-decoration: none;
+    transition: color 0.3s ease;
+    white-space: nowrap; /* Чтобы ссылка не переносилась */
+    
+    &:hover {
+        color: $color-text-main;
+    }
+}

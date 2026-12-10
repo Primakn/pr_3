@@ -40,16 +40,20 @@
                 <button class="icon-button"><img src="./src/assets/img/chat.svg" alt="Чат"></button>
                 <button class="icon-button"><img src="./src/assets/img/profile.svg" alt="Профиль"></button>
             </div>
-            <a href="mailto:mail@cps.com" class="side-menu__email">mail@cps.com</a>
-            <a href="tel:88008908900" class="side-menu__phone">8 800 890 8900</a>
+            <span class="side-menu__email">mail@cps.com</span>
+            <span class="side-menu__phone">8 800 890 8900</span>
         </div>
 
         <div class="side-menu__langs">
-            <button class="side-menu__lang side-menu__lang--active">RU</button>
-            <button class="side-menu__lang">EN</button>
-            <button class="side-menu__lang">CH</button>
+            <input type="radio" name="lang" id="lang-ru" class="lang-radio" checked>
+            <label for="lang-ru" class="side-menu__lang">RU</label>
+            <input type="radio" name="lang" id="lang-en" class="lang-radio">
+            <label for="lang-en" class="side-menu__lang">EN</label>
+            <input type="radio" name="lang" id="lang-ch" class="lang-radio">
+            <label for="lang-ch" class="side-menu__lang">CH</label>
         </div>
     </aside>
+    <div class="overlay" id="overlay"></div>
 
     <div class="container">
         <header class="header">
@@ -72,9 +76,7 @@
                 <button class="icon-button header__profile" aria-label="Профиль">
                     <img src="./src/assets/img/profile.svg" alt="Профиль">
                 </button>
-
                 <div class="header__divider"></div>
-
                 <button class="icon-button header__repair" aria-label="Настройки">
                     <img src="./src/assets/img/repair.svg" alt="Настройки">
                 </button>
@@ -87,7 +89,6 @@
         <main class="main">
             <div class="main__top-bar">
                 <h1 class="page-title">Услуги и сервисы</h1>
-                
                 <div class="main__actions">
                     <button class="header__text-btn">Оставить заявку <img src="./src/assets/img/repair.svg" alt=""></button>
                     <button class="header__text-btn">Статус ремонта <img src="./src/assets/img/checkstatus.svg" alt=""></button>
@@ -113,34 +114,199 @@
 
             <article class="article">
                 <div class="article__text-wrapper">
-                    <!-- 1. Первый абзац (виден всегда) -->
                     <p class="article__text">
                         Мы являемся авторизованным сервисным центром по ремонту техники Dell. Только у нас вы можете отремонтировать свой ноутбук Dell с официальной гарантией производителя.
                     </p>
-
-                    <!-- 2. Второй абзац (виден на планшетной, скрыт на мобилке) -->
                     <p class="article__text2">
                         Мы успешно работаем с 1992 года и заслужили репутацию надежного партнера
                     </p>
-
-                    <!-- 3. Третий абзац (скрыт на мобилке/планшете, показан на десктопе) -->
                     <p class="article__text3">
                         что подтверждает большое количество постоянных клиентов. Мы гордимся тем, что к нам обращаются по рекомендациям и, в свою очередь, советуют нас родным и близким.
                     </p>
-                    
                     <button class="article__read-more">
                         <img src="./src/assets/img/expand.svg" alt="Читать далее" class="article__icon">
                         <span>Читать далее</span>
                     </button>
                 </div>
-                
                 <div class="article__image-wrapper">
                     <img src="./src/assets/img/Picture Copy.jpg" alt="Офис CPS" class="article__image">
                 </div>
             </article>
         </main>
     </div>
+
+    <section class="brands-slider">
+    <h2 class="brands-slider__title">Ремонт техники различных брендов</h2>
+    <div class="swiper my-swiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide"><div class="brand-card"><img src="./src/assets/img/Bitmap (1).svg" alt="Lenovo" class="brand-card__logo"><button class="brand-card__btn" aria-label="Перейти"><img src="./src/assets/img/dropdown.svg" alt=">"></button></div></div>
+            <div class="swiper-slide"><div class="brand-card"><img src="./src/assets/img/Bitmap (2).svg" alt="Samsung" class="brand-card__logo"><button class="brand-card__btn" aria-label="Перейти"><img src="./src/assets/img/dropdown.svg" alt=">"></button></div></div>
+            <div class="swiper-slide"><div class="brand-card"><img src="./src/assets/img/Bitmap (4).svg" alt="Apple" class="brand-card__logo brand-card__logo--app"><button class="brand-card__btn" aria-label="Перейти"><img src="./src/assets/img/dropdown.svg" alt=">"></button></div></div>
+            <div class="swiper-slide"><div class="brand-card"><img src="./src/assets/img/Bitmap.svg" alt="bosch" class="brand-card__logo"><button class="brand-card__btn" aria-label="Перейти"><img src="./src/assets/img/dropdown.svg" alt=">"></button></div></div>
+            <div class="swiper-slide"><div class="brand-card"><img src="./src/assets/img/Bitmap (3).svg" alt="hp" class="brand-card__logo brand-card__logo--hp"><button class="brand-card__btn" aria-label="Перейти"><img src="./src/assets/img/dropdown.svg" alt=">"></button></div></div>
+            <div class="swiper-slide"><div class="brand-card"><img src="./src/assets/img/Bitmap (5).svg" alt="acer" class="brand-card__logo"><button class="brand-card__btn" aria-label="Перейти"><img src="./src/assets/img/dropdown.svg" alt=">"></button></div></div>
+            <div class="swiper-slide"><div class="brand-card"><img src="./src/assets/img/Bitmap (6).svg" alt="ViewSonic" class="brand-card__logo"><button class="brand-card__btn" aria-label="Перейти"><img src="./src/assets/img/dropdown.svg" alt=">"></button></div></div>
+            <div class="swiper-slide"><div class="brand-card"><img src="./src/assets/img/Bitmap (7).svg" alt="SONY" class="brand-card__logo"><button class="brand-card__btn" aria-label="Перейти"><img src="./src/assets/img/dropdown.svg" alt=">"></button></div></div>
+            <div class="swiper-slide swiper-slide--duplicate"><div class="brand-card"><img src="./src/assets/img/Bitmap (1).svg" alt="Lenovo" class="brand-card__logo"><button class="brand-card__btn" aria-label="Перейти"><img src="./src/assets/img/dropdown.svg" alt=">"></button></div></div>
+            <div class="swiper-slide swiper-slide--duplicate"><div class="brand-card"><img src="./src/assets/img/Bitmap (2).svg" alt="Samsung" class="brand-card__logo"><button class="brand-card__btn" aria-label="Перейти"><img src="./src/assets/img/dropdown.svg" alt=">"></button></div></div>
+            <div class="swiper-slide swiper-slide--duplicate"><div class="brand-card"><img src="./src/assets/img/Bitmap (4).svg" alt="Apple" class="brand-card__logo brand-card__logo--app"><button class="brand-card__btn" aria-label="Перейти"><img src="./src/assets/img/dropdown.svg" alt=">"></button></div></div>
+        </div>
+    </div>
+    <!-- 👇 ДОБАВЛЕН КЛАСС brands-pagination 👇 -->
+    <div class="brands-pagination swiper-pagination"></div>
+    <button class="brands-slider__show-all">
+        <img src="./src/assets/img/expand.svg" alt="Показать все">
+        <span>Показать все</span>
+    </button>
+</section>
+
+<section class="services-grid">
+    <h2 class="services-grid__title">РЕМОНТ РАЗЛИЧНЫХ ВИДОВ ТЕХНИКИ</h2>
+    <div class="swiper my-services-swiper">
+        <div class="swiper-wrapper services-grid__wrapper">
+            <div class="swiper-slide service-card"><h3 class="service-card__title">Ремонт ноутбуков</h3><button class="service-card__btn" aria-label="Перейти"><img src="./src/assets/img/dropdown.svg" alt=">"></button></div>
+            <div class="swiper-slide service-card"><h3 class="service-card__title">Ремонт планшетов</h3><button class="service-card__btn" aria-label="Перейти"><img src="./src/assets/img/dropdown.svg" alt=">"></button></div>
+            <div class="swiper-slide service-card"><h3 class="service-card__title">Ремонт ПК</h3><button class="service-card__btn" aria-label="Перейти"><img src="./src/assets/img/dropdown.svg" alt=">"></button></div>
+            <div class="swiper-slide service-card"><h3 class="service-card__title">Ремонт мониторов</h3><button class="service-card__btn" aria-label="Перейти"><img src="./src/assets/img/dropdown.svg" alt=">"></button></div>
+            <div class="swiper-slide service-card service-card--hidden"><h3 class="service-card__title">Ремонт телевизоров</h3><button class="service-card__btn" aria-label="Перейти"><img src="./src/assets/img/dropdown.svg" alt=">"></button></div>
+            <div class="swiper-slide service-card service-card--hidden"><h3 class="service-card__title">Ремонт принтеров</h3><button class="service-card__btn" aria-label="Перейти"><img src="./src/assets/img/dropdown.svg" alt=">"></button></div>
+            <div class="swiper-slide service-card service-card--hidden"><h3 class="service-card__title">Ремонт смартфонов</h3><button class="service-card__btn" aria-label="Перейти"><img src="./src/assets/img/dropdown.svg" alt=">"></button></div>
+            <div class="swiper-slide service-card service-card--hidden"><h3 class="service-card__title">Ремонт игровых консолей</h3><button class="service-card__btn" aria-label="Перейти"><img src="./src/assets/img/dropdown.svg" alt=">"></button></div>
+        </div>
+    </div>
+    <div class="services-pagination swiper-pagination"></div>
+    <button class="services-grid__show-all">
+        <img src="./src/assets/img/expand.svg" alt="Показать все">
+        <span>Показать все</span>
+    </button>
+</section>
+
+<!-- 👇 СЕКЦИЯ С ЦЕНАМИ БЕЗ SWIPER 👇 -->
+<section class="price-list">
+    <h2 class="price-list__title">ЦЕНЫ НА УСЛУГИ</h2>
+    <div class="price-list__header">
+        <div class="price-list__header-item">Ремонтные услуги</div>
+        <div class="price-list__header-item">Цена</div>
+        <div class="price-list__header-item">Срок</div>
+        <div class="price-list__header-item"></div>
+    </div>
     
+    <div class="price-list__table-wrapper" id="price-table-wrapper">
+        <div class="price-list__row">
+            <div class="price-list__service">Диагностика</div>
+            <div class="price-list__price">Бесплатно</div>
+            <div class="price-list__term">30 мин</div>
+            <button class="price-list__btn"><span>Заказать</span><img src="./src/assets/img/dropdown.svg" alt=">"></button>
+        </div>
+        <div class="price-list__row">
+            <div class="price-list__service">Замена дисплея</div>
+            <div class="price-list__price">1000 ₽</div>
+            <div class="price-list__term">30–120 мин</div>
+            <button class="price-list__btn"><span>Заказать</span><img src="./src/assets/img/dropdown.svg" alt=">"></button>
+        </div>
+        <div class="price-list__row">
+            <div class="price-list__service">Замена полифонического динамика</div>
+            <div class="price-list__price">1000 ₽</div>
+            <div class="price-list__term">30–120 мин</div>
+            <button class="price-list__btn"><span>Заказать</span><img src="./src/assets/img/dropdown.svg" alt=">"></button>
+        </div>
+        <div class="price-list__row">
+            <div class="price-list__service">Тестирование с выдачей технического заключения</div>
+            <div class="price-list__price">1000 ₽</div>
+            <div class="price-list__term">30–120 мин</div>
+            <button class="price-list__btn"><span>Заказать</span><img src="./src/assets/img/dropdown.svg" alt=">"></button>
+        </div>
+        <div class="price-list__row">
+            <div class="price-list__service">Замена программного обеспечения</div>
+            <div class="price-list__price">1000 ₽</div>
+            <div class="price-list__term">30–120 мин</div>
+            <button class="price-list__btn"><span>Заказать</span><img src="./src/assets/img/dropdown.svg" alt=">"></button>
+        </div>
+    </div>
+    <!-- 👇 ДОБАВЛЕН КОНТЕЙНЕР ДЛЯ ТОЧЕК 👇 -->
+    <div class="price-list__pagination" id="price-pagination"></div>
+</section>
+
+<div class="price-list__info">
+    <p class="price-list__info-text">
+        Все цены указаны с учетом НДС. Стоимость ремонта указана на единичную услугу. Для получения коммерческого предложения на постоянное обслуживание, оставьте заявку.
+    </p>
+    <a href="#" class="price-list__info-btn">
+        <span>Получить коммерческое предложение</span>
+        <img src="./src/assets/img/dropdown.svg" alt=">">
+    </a>
+</div>
+
+<footer class="footer">
+    <div class="footer__inner">
+        <div class="footer__top">
+            <p class="footer__copyright">© 2019 CPS</p>
+            <p class="footer__dev">Разработано командой Apesong</p>
+        </div>
+        
+        <div class="footer__middle">
+            <a href="#" class="footer__link">Политика конфиденциальности</a>
+        </div>
+        
+        <div class="footer__bottom">
+            <p class="footer__disclaimer">Информация, размещенная на данной странице, не является публичной офертой</p>
+        </div>
+    </div>
+</footer>
+
+<!-- 👇 Модальное окно "Обратная связь" 👇 -->
+<div class="modal" id="feedback-modal">
+    <div class="modal__overlay" id="modal-overlay"></div>
+    <div class="modal__content">
+        <button class="modal__close" id="modal-close-btn" aria-label="Закрыть">
+            <img src="./src/assets/img/close.svg" alt="Закрыть">
+        </button>
+
+        <h2 class="modal__title">Обратная связь</h2>
+
+        <div class="modal__form">
+            <input type="text" class="modal__input" placeholder="Имя">
+            <input type="tel" class="modal__input" placeholder="Телефон">
+            <input type="email" class="modal__input" placeholder="Электронная почта">
+            <textarea class="modal__input modal__textarea" placeholder="Сообщение"></textarea>
+
+            <p class="modal__policy">
+                Нажимая “отправить”, вы даете согласие на <a href="#">обработку персональных данных</a> и соглашаетесь с нашей <a href="#">политикой конфиденциальности</a>
+            </p>
+
+            <button type="button" class="modal__submit">
+                <span>ОТПРАВИТЬ</span>
+                <img src="./src/assets/img/dropdown.svg" alt=">">
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- 👇 Модальное окно "Заказать звонок" 👇 -->
+<div class="modal" id="call-modal">
+    <div class="modal__overlay" id="call-modal-overlay"></div>
+    <div class="modal__content">
+        <button class="modal__close" id="call-modal-close-btn" aria-label="Закрыть">
+            <img src="./src/assets/img/close.svg" alt="Закрыть">
+        </button>
+
+        <h2 class="modal__title">Заказать звонок</h2>
+
+        <div class="modal__form">
+            <input type="tel" class="modal__input" placeholder="Телефон">
+
+            <p class="modal__policy">
+                Нажимая “отправить”, вы даете согласие на <a href="#">обработку персональных данных</a> и соглашаетесь с нашей <a href="#">политикой конфиденциальности</a>
+            </p>
+
+            <button type="button" class="modal__submit">
+                <span>ОТПРАВИТЬ</span>
+                <img src="./src/assets/img/dropdown.svg" alt=">">
+            </button>
+        </div>
+    </div>
+</div>
+
     <script type="module" src="./src/js/main.js"></script>
 </body>
 </html>

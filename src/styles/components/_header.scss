@@ -21,6 +21,7 @@
 
     &__burger {
         position: relative;
+        
 
         &::before {
             content: '';
@@ -38,6 +39,11 @@
             &::after {
                 display: block;
             }
+        }
+
+
+        @media (min-width: 1024px) {
+            display: none;
         }
     }
 

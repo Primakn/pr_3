@@ -1,0 +1,207 @@
+@use '../variables' as *;
+
+.services-grid {
+    margin-top: 40px;
+    padding: 0 16px 24px 16px;
+    background-color: #f8f8f8;
+    position: relative;
+
+    &__title {
+        background-color: #fff;
+        margin: 0 -16px 16px -16px;
+        padding: 24px 16px 16px 16px;
+        font-size: 16px;
+        color: #7E7E82;
+        text-transform: uppercase;
+        font-weight: 500;
+    }
+
+    &__show-all {
+        display: none; 
+        align-items: center;
+        gap: 8px;
+        background: none;
+        border: none;
+        font-family: $font-main;
+        font-size: 16px;
+        font-weight: 500;
+        color: #1A1A1A;
+        cursor: pointer;
+        margin-top: 24px;
+        padding: 0;
+        
+        img {
+            width: 24px;
+            height: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        &--expanded img {
+            transform: rotate(180deg);
+        }
+    }
+
+    
+    &::after {
+        content: '';
+        position: absolute;
+        top: 40px; 
+        right: 0;
+        bottom: 0px; 
+        width: 70px; 
+        background: linear-gradient(
+            to right, 
+            rgba(255, 255, 255, 0) 0%, 
+            rgba(255, 255, 255, 0.8) 50%, 
+            #ffffff 100%
+        );
+        pointer-events: none; 
+        z-index: 10;
+    }
+
+    @media (min-width: 1024px) {
+        padding-left: 336px; 
+        padding-right: 32px; 
+    }
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background-color: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: 8px;
+    padding: 16px;
+    padding-bottom: 60px;
+    height: 180px;
+    min-height: 180px;
+    box-sizing: border-box;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    position: relative;
+    width: 260px !important; 
+    flex-shrink: 0;
+
+    &__title {
+        font-family: $font-main;
+        font-size: 16px;
+        font-weight: 500;
+        color: $color-text-main;
+        margin: 0;
+        line-height: 1.4;
+    }
+
+    &__btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 2px solid #FF3E79;
+        background: transparent;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        padding: 0;
+        flex-shrink: 0;
+        outline: none;
+        -webkit-tap-highlight-color: transparent;
+        position: absolute;
+        bottom: 16px;
+        right: 16px;
+
+        img {
+            width: 16px;
+            height: 16px;
+            transition: filter 0.2s ease;
+        }
+
+        @media (hover: hover) {
+            &:hover {
+                background-color: #FF3E79;
+                img { filter: brightness(0) invert(1); }
+            }
+        }
+        &:active { transform: scale(0.95); }
+    }
+}
+
+.service-card--hidden {
+    display: none;
+}
+
+.services-grid__wrapper.is-expanded .service-card--hidden {
+    display: flex;
+}
+
+.services-pagination {
+    position: static !important;
+    margin-top: 16px;
+    text-align: center;
+
+    .swiper-pagination-bullet {
+        width: 8px;
+        height: 8px;
+        background-color: #DDDDDD;
+        opacity: 1;
+        margin: 0 4px !important;
+        
+        &-active {
+            background-color: #7E7E82;
+        }
+    }
+}
+
+@media (min-width: 768px) {
+    .services-grid__wrapper {
+        display: grid !important;
+        transform: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        gap: 16px !important;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .service-card {
+        width: 100% !important;
+        display: flex !important;
+        height: 180px;
+        min-height: 180px;
+    }
+
+    .services-grid__show-all {
+        display: inline-flex;
+    }
+
+    .services-pagination {
+        display: none !important;
+    }
+
+    .services-grid__wrapper.is-expanded .service-card--hidden {
+        display: flex !important;
+    }
+
+    .services-grid__wrapper:not(.is-expanded) .service-card:nth-child(n+4) {
+        display: none !important;
+    }
+
+    
+    .services-grid::after {
+        display: none !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    .services-grid__wrapper {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .services-grid__wrapper:not(.is-expanded) .service-card:nth-child(n+5) {
+        display: none !important;
+    }
+
+    .services-grid__wrapper.is-expanded .service-card {
+        display: flex !important;
+    }
+}

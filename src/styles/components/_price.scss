@@ -1,0 +1,331 @@
+@use '../variables' as *;
+
+.price-list {
+    margin-top: 40px;
+    padding: 0 16px 24px 16px;
+    background-color: #f8f8f8;
+    position: relative; /* Важно для позиционирования градиента */
+    
+    /* 👇 ГРАДИЕНТ СПРАВА (только на мобилке) 👇 */
+    &::after {
+        content: '';
+        position: absolute;
+        top: 55px; /* Отступ сверху, чтобы не перекрывать заголовок */
+        right: 0;
+        bottom: 40px; /* Отступ снизу, чтобы не перекрывать точки пагинации */
+        width: 50px;
+        background: linear-gradient(
+            to right, 
+            rgba(248, 248, 248, 0) 0%, 
+            rgba(248, 248, 248, 0.8) 50%, 
+            #f8f8f8 80%
+        );
+        pointer-events: none; /* Чтобы градиент не мешал кликать по карточкам */
+        z-index: 10;
+    }
+
+    &__title {
+        background-color: #fff;
+        margin: 0 -16px 16px -16px;
+        padding: 24px 16px 16px 16px;
+        font-size: 16px;
+        color: #7E7E82;
+        text-transform: uppercase;
+        font-weight: 500;
+    }
+
+    /* Мобилка (до 600px) — горизонтальный скролл */
+    &__table-wrapper {
+        display: flex; 
+        gap: 16px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        scroll-behavior: smooth;
+        
+        /* 👇 УБИРАЕМ ПОЛОСУ СКРОЛЛА У КОНТЕЙНЕРА 👇 */
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* IE/Edge */
+        &::-webkit-scrollbar {
+            display: none; /* Chrome/Safari/Opera */
+        }
+    }
+
+    &__header {
+        display: none;
+    }
+
+    &__row {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background-color: #fff;
+        border-radius: 8px;
+        padding: 16px;
+        padding-bottom: 70px; 
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        position: relative; 
+        width: 260px !important; 
+        height: 200px !important;
+        flex-shrink: 0;
+        box-sizing: border-box;
+        z-index: 1; /* Чтобы карточки были под градиентом */
+    }
+
+    &__service {
+        font-family: $font-main;
+        font-size: 14px;
+        font-weight: 500;
+        color: $color-text-main;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+
+        &::before {
+            content: "Ремонтные услуги";
+            display: block;
+            font-size: 14px;
+            color: #7E7E82;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+    }
+
+    &__price {
+        font-family: $font-main;
+        font-size: 14px;
+        font-weight: 500;
+        color: $color-text-main;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        position: absolute;
+        top: 50%;
+        left: 16px;
+        transform: translateY(-50%);
+
+        &::before {
+            content: "Цена";
+            display: block;
+            font-size: 14px;
+            color: #7E7E82;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+    }
+
+    &__term {
+        font-family: $font-main;
+        font-size: 14px;
+        color: $color-text-main;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        position: absolute;
+        bottom: 16px;
+        left: 16px;
+
+        &::before {
+            content: "Срок";
+            display: block;
+            font-size: 14px;
+            color: #7E7E82;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+    }
+
+    &__btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        background-color: #FF3E79;
+        color: #fff;
+        border: none;
+        border-radius: 20px;
+        padding: 8px 16px;
+        font-family: $font-main;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        position: absolute;
+        bottom: 16px;
+        right: 16px;
+
+        img {
+            width: 16px;
+            height: 16px;
+            filter: brightness(0) invert(1);
+        }
+
+        &:hover {
+            background-color: #e02e65;
+        }
+    }
+
+    /* Стили для точек пагинации */
+    &__pagination {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 16px;
+        position: relative;
+        z-index: 20; /* Точки поверх градиента */
+        
+        &-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #DDDDDD;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+
+            &--active {
+                background-color: #838383;
+            }
+        }
+    }
+
+    @media (min-width: 1024px) {
+        padding-left: 336px;
+        padding-right: 32px;
+    }
+}
+
+/* --- Планшет и десктоп (от 600px) --- */
+@media (min-width: 600px) {
+    .price-list {
+        /* 👇 УБИРАЕМ ГРАДИЕНТ НА ДЕСКТОПЕ 👇 */
+        &::after {
+            display: none !important;
+        }
+
+        &__table-wrapper {
+            display: block !important;
+            width: 100% !important;
+            overflow-x: visible !important;
+        }
+
+        &__header {
+            display: grid !important;
+            grid-template-columns: 3fr 1fr 1fr 1fr !important;
+            gap: 16px !important;
+            padding: 12px 16px !important;
+            border-bottom: 1px solid #eaeaea !important;
+            font-family: $font-main !important;
+            font-size: 11px !important;
+            font-weight: 500 !important;
+            color: #7E7E82 !important;
+            text-transform: uppercase !important;
+        }
+
+        &__row {
+            display: grid !important;
+            grid-template-columns: 3fr 1fr 1fr 1fr !important;
+            gap: 16px !important;
+            align-items: center !important;
+            background-color: #fff !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            border-bottom: 1px solid #eaeaea !important;
+            padding: 12px 16px !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: auto !important;
+            position: static !important;
+        }
+
+        &__service {
+            grid-column: 1 !important;
+            font-size: 14px !important;
+            font-weight: 400 !important;
+            display: block !important;
+        }
+
+        &__price {
+            grid-column: 2 !important;
+            position: static !important;
+            transform: none !important;
+            font-size: 14px !important;
+            display: block !important;
+        }
+
+        &__term {
+            grid-column: 3 !important;
+            position: static !important;
+            transform: none !important;
+            font-size: 14px !important;
+            display: block !important;
+        }
+
+        &__btn {
+            grid-column: 4 !important;
+            position: static !important;
+            justify-self: end !important;
+            padding: 6px 12px !important;
+            font-size: 12px !important;
+            margin-top: 0 !important;
+            border-radius: 16px !important;
+            display: flex !important;
+        }
+
+        &__service::before,
+        &__price::before,
+        &__term::before {
+            display: none !important;
+        }
+
+        /* 👇 СКРЫВАЕМ ТОЧКИ НА ДЕСКТОПЕ 👇 */
+        &__pagination {
+            display: none !important;
+        }
+    }
+}
+
+/* Блок с информацией (виден на всех устройствах) */
+.price-list__info {
+    margin-top: 24px;
+    padding: 0 16px;
+
+    
+    @media (min-width: 600px) {
+        padding-left: 30px;
+        padding-right: 360px;
+    }
+
+    @media (min-width: 1024px) {
+        padding-left: 340px; 
+    }
+}
+
+.price-list__info-text {
+    font-family: $font-main;
+    font-size: 14px;
+    line-height: 1.4;
+    color: $color-text-main;
+    margin: 0 0 24px 0;
+    max-width: 600px;
+}
+
+.price-list__info-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: $font-main;
+    font-size: 16px;
+    font-weight: bold;
+    color: $color-text-main;
+    text-decoration: none;
+    cursor: pointer;
+
+    img {
+        width: 20px;
+        height: 20px;
+        filter: none;
+    }
+}

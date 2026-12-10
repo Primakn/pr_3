@@ -1,0 +1,252 @@
+.brands-slider {
+    margin-top: 40px; 
+    padding: 0 16px 24px 16px; 
+    background-color: #f8f8f8; 
+    position: relative; 
+    overflow: hidden; /* 👈 ДОБАВЛЕНО: чтобы градиент и контент не вылезали */
+    
+    &__title {
+        background-color: #fff;
+        margin: 0 -16px 16px -16px; 
+        padding: 24px 16px 16px 16px; 
+        font-size: 16px;
+        color: #7E7E82;
+        text-transform: uppercase;
+        font-weight: 500;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 40px; 
+        right: 0;
+        bottom: 0px; 
+        width: 70px; 
+        background: linear-gradient(
+            to right, 
+            rgba(255, 255, 255, 0) 0%, 
+            rgba(255, 255, 255, 0.8) 50%, 
+            #ffffff 80%
+        );
+        pointer-events: none; 
+        z-index: 10;
+    }
+
+    @media (min-width: 1024px) {
+        padding-left: 336px; 
+        padding-right: 32px; 
+    }
+}
+
+.swiper-slide--duplicate {
+    display: none !important;
+}
+
+.swiper-slide {
+    width: 260px !important; 
+    height: auto;
+    flex-shrink: 0; 
+}
+
+.brand-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: 8px;
+    padding: 12px 16px;
+    height: 72px; 
+    box-sizing: border-box;
+    cursor: pointer;
+    width: 100%; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02); 
+    gap: 12px; 
+
+    &__logo {
+        width: auto; 
+        height: 100%;
+        max-width: 110px; 
+        max-height: 30px; 
+        object-fit: contain; 
+        display: block;
+        flex-shrink: 1; 
+    }
+
+    &__logo--hp { width: 52px; height: 52px; }
+    &__logo--app { width: 44px; height: 44px; }
+
+    &__btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 2px solid #FF3E79; 
+        background: transparent; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        padding: 0;
+        flex-shrink: 0; 
+        outline: none; 
+        -webkit-tap-highlight-color: transparent; 
+        
+        img {
+            width: 16px;
+            height: 16px;
+            transition: filter 0.2s ease;
+        }
+
+        @media (hover: hover) {
+            &:hover {
+                background-color: #FF3E79;
+                img { filter: brightness(0) invert(1); }
+            }
+        }
+        &:active { transform: scale(0.95); }
+        &:focus, &:focus:not(:focus-visible) {
+            background-color: transparent; 
+            img { filter: none; }
+        }
+    }
+}
+
+/* 👇 ТОЧКИ ПОВЕРХ ГРАДИЕНТА 👇 */
+.swiper-pagination {
+    position: relative !important; 
+    z-index: 20 !important;        
+    margin-top: 16px;
+    text-align: center;
+}
+
+.swiper-pagination-bullet {
+    width: 8px;
+    height: 8px;
+    background-color: #DDDDDD; 
+    opacity: 1; 
+    margin: 0 4px !important;
+    transition: background-color 0.3s ease;
+    
+    &-active {
+        background-color: #787878; 
+    }
+}
+
+.brands-slider__show-all {
+    display: none !important; 
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    color: #1A1A1A;
+    cursor: pointer;
+    margin-top: 24px;
+    padding: 0;
+    
+    img {
+        width: 24px;
+        height: 24px;
+        transition: transform 0.3s ease;
+    }
+    
+    &--expanded img {
+        transform: rotate(180deg);
+    }
+}
+
+/* 👇 ПЛАНШЕТ И ДЕСКТОП 👇 */
+@media (min-width: 768px) {
+    /* Скрываем градиент и точки пагинации */
+    .brands-slider::after,
+    .brands-pagination {
+        display: none !important;
+    }
+
+    .brands-slider {
+        overflow: visible; /* На десктопе возвращаем, если нужно */
+    }
+
+    .my-swiper {
+        display: block !important; 
+        overflow: visible !important; 
+        padding: 0 !important;
+        transform: none !important; 
+    }
+
+    .brands-slider__title {
+        display: block !important;
+        width: 100% !important;
+        position: static !important;
+    }
+
+    .swiper-wrapper {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important; 
+        gap: 16px !important; 
+        transform: none !important; 
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    .swiper-slide {
+        width: 100% !important; 
+        margin: 0 !important; 
+        transform: none !important;
+    }
+
+    .brands-slider__show-all {
+        display: inline-flex !important;
+    }
+
+    .swiper-wrapper:not(.is-expanded) .swiper-slide:nth-child(n+7) {
+        display: none !important;
+    }
+
+    .swiper-wrapper.is-expanded .swiper-slide {
+        display: block !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    .swiper-wrapper {
+        grid-template-columns: repeat(4, 1fr) !important; 
+    }
+    
+    .swiper-wrapper:not(.is-expanded) .swiper-slide:nth-child(-n+8) {
+        display: block !important;
+    }
+
+    .swiper-wrapper:not(.is-expanded) .swiper-slide--duplicate {
+        display: none !important;
+    }
+
+    .swiper-wrapper.is-expanded .swiper-slide--duplicate {
+        display: block !important;
+    }
+}
+
+@media (min-width: 1000px) {
+    .brand-card {
+        height: 80px; 
+        padding: 12px 16px; 
+
+        &__logo {
+            max-width: 100px; 
+            max-height: 30px; 
+        }
+
+        &__logo--hp { width: 52px; height: 52px; } 
+        &__logo--app { width: 44px; height: 44px; } 
+
+        &__btn {
+            width: 40px; 
+            height: 40px;
+
+            img { width: 16px; height: 16px; } 
+        }
+    }
+}
